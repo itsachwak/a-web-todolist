@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>todo list</title>
+    <link rel="stylesheet" href="todolist.css">
+</head>
+<body>
+   
+       <div class="todo_container">
+         <h2>MY FIRST TO DO LIST</h2>
+          <form class="inline" id="fodoform">
+             <input type="text" id="inputtxt" placeholder="enter your goal my love 🩷..." required>
+             <button class="add_btn" type="submit">add</button>  
+          </form>
+          <ul id="todo-list">
+             <li class="tasksample">
+               <input type="checkbox" id="taskCheckbox">
+               <span id="texttask">making bed</span>
+               <button class="delete-btn" id="delete-btn">delate</button>
+             </li>
+         </ul>
+         <button id="msg">message for you love</button>
+         
+          
+       </div>
+<script>
+    const checkbox = document.getElementById("taskCheckbox");
+     const text = document.getElementById("texttask");
+    checkbox.addEventListener("change", () => {
+    if (checkbox.checked) {
+        text.style.textDecoration = "line-through";
+    } else {
+        text.style.textDecoration = "none";
+    }
+    });
+
+
+
+
+      const form = document.getElementById("fodoform");
+const input = document.getElementById("inputtxt");
+const list = document.getElementById("todo-list");
+
+form.addEventListener('submit', function(e) {
+    e.preventDefault(); // prevent page reload
+    const tasktext = input.value.trim();
+
+    if(tasktext) {
+        const li = document.createElement('li');
+        li.className = "tasksample"; // this ensures your CSS applies fel jded
+         //$ rahi t7ot text mta3 ltask hna
+        li.innerHTML = `
+            <input type="checkbox">
+            <span>${tasktext}</span>
+            <button class="delete-btn">delete</button>
+        `;
+        list.appendChild(li); //appendchild t7ot l element jdida f list add the new task to the list
+        input.value = ""; // clear input
+    }
+});
+
+// Delete button functionality
+list.addEventListener('click', function(e) {
+    if(e.target.classList.contains('delete-btn')) {//e.target is the element clicked 
+                 //if the btn delete is clicked than remove
+        e.target.parentElement.remove();//parentElement is the li containing the button
+    }
+});
+
+
+document.getElementById("msg").addEventListener("click", function() {
+  
+    alert("love you are doing greate just complete what u're doing trust me when i say better an oops that what if honey ...💖 keep going");
+});
+  
+</script>
+</body>
+</html>
